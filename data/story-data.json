@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "totalBookings": 119390,
+    "overallNoFinalized": 44224,
+    "overallRate": 0.37041628277075134,
+    "canceledBookings": 43017,
+    "noShowBookings": 1207,
+    "checkOutBookings": 75166,
+    "firstArrivalMonth": 24186,
+    "lastArrivalMonth": 24211
+  },
+  "history": [
+    {
+      "key": "no_history",
+      "n": 109933,
+      "canceled": 37042,
+      "noShow": 1170,
+      "checkOut": 71721,
+      "nonFinalized": 38212,
+      "rate": 0.34759353424358475
+    },
+    {
+      "key": "cancellation_history",
+      "n": 5837,
+      "canceled": 5811,
+      "noShow": 1,
+      "checkOut": 25,
+      "nonFinalized": 5812,
+      "rate": 0.995716977899606
+    },
+    {
+      "key": "positive_history",
+      "n": 2973,
+      "canceled": 38,
+      "noShow": 32,
+      "checkOut": 2903,
+      "nonFinalized": 70,
+      "rate": 0.023545240497813657
+    },
+    {
+      "key": "mixed_history",
+      "n": 647,
+      "canceled": 126,
+      "noShow": 4,
+      "checkOut": 517,
+      "nonFinalized": 130,
+      "rate": 0.2009273570324575
+    }
+  ]
+}

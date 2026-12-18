@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4f5">
+  <meta name="description" content="Análisis de cancelaciones y no presentaciones en reservas hoteleras según los antecedentes registrados.">
+  <title>Reservas hoteleras: tasa y volumen | Hotel Booking Demand</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/story.js"></script>
+</head>
+<body class="story-page">
+  <a class="skip-link" href="#story">Saltar a la historia</a>
+  <div class="progress-track" aria-hidden="true"><div id="reading-progress" class="progress"></div></div>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Hotel Booking Demand</p>
+      <h1>Más de una de cada tres reservas no llega a finalizarse en estancia</h1>
+      <p class="header-deck">
+        ¿Sabemos en qué perfiles se concentra el problema?
+      </p>
+    </div>
+  </header>
+
+  <div id="data-status" class="data-status container" role="status">
+    Cargando los datos.
+  </div>
+
+  <section class="summary container" aria-label="Resumen de resultados">
+    <div class="summary-item">
+      <strong data-stat="totalBookings"></strong>
+      <span>reservas analizadas</span>
+    </div>
+    <div class="summary-item">
+      <strong data-stat="overallRate"></strong>
+      <span>reservas canceladas o no presentadas</span>
+    </div>
+    <div class="summary-item">
+      <strong class="summary-period" data-stat="periodRange"></strong>
+      <span>periodo de llegada observado</span>
+    </div>
+    <div class="summary-item">
+      <strong>2</strong>
+      <span>hoteles portugueses</span>
+    </div>
+  </section>
+
+  <nav class="story-nav" aria-label="Secciones de la historia">
+    <div class="container story-nav-inner">
+      <a class="story-nav-link is-active" href="#contexto" aria-current="location">Contexto</a>
+      <a class="story-nav-link" href="#hallazgo">Hallazgo</a>
+      <a class="story-nav-link" href="#conclusion">Conclusión</a>
+    </div>
+  </nav>
+
+  <main id="story" class="story-layout container">
+    <aside id="story-stage" class="story-stage" aria-label="Visualización que cambia con la historia" tabindex="0">
+      <div class="stage-heading">
+        <div>
+          <p id="stage-kicker" class="eyebrow">Contexto</p>
+          <h2 id="stage-title">No finalización global</h2>
+        </div>
+      </div>
+      <div id="stage-visual" class="stage-visual" tabindex="-1">
+        <section id="context-summary-panel" class="context-summary-panel" aria-labelledby="context-summary-title" hidden>
+          <p class="eyebrow">Problema general</p>
+          <h3 id="context-summary-title">No finalización global</h3>
+          <div class="context-gauge">
+            <svg id="context-gauge" viewBox="0 0 240 145" aria-hidden="true" focusable="false"></svg>
+            <p class="context-summary-rate" data-stat="overallRate"></p>
+          </div>
+          <p class="context-summary-explanation">Más de una de cada tres reservas termina cancelada o en No-Show.</p>
+          <div class="context-outcome-grid" role="group" aria-label="Resultados de las reservas">
+            <div class="context-outcome">
+              <span>Canceladas</span>
+              <strong data-stat="canceledBookings"></strong>
+            </div>
+            <div class="context-outcome">
+              <span>No-Show</span>
+              <strong data-stat="noShowBookings"></strong>
+            </div>
+            <div class="context-outcome">
+              <span>Estancias completadas</span>
+              <strong data-stat="checkOutBookings"></strong>
+            </div>
+          </div>
+        </section>
+        <section id="history-matrix-panel" class="history-matrix-panel" aria-label="Comparación de perfiles de historial" tabindex="0" hidden>
+          <div class="history-aggregate-layout">
+            <div class="history-rate-comparison">
+              <h3>Porcentaje de reservas no finalizadas en cada perfil</h3>
+              <div class="comparison-axis" aria-hidden="true">
+                <div class="profile-scale"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+              </div>
+              <div id="history-comparison" class="history-comparison" aria-label="Porcentaje de reservas no finalizadas en cada perfil"></div>
+            </div>
+            <div class="history-composition">
+              <h3>Porcentaje del total de reservas no finalizadas por perfil</h3>
+              <div class="history-composition-graphic">
+                <div id="history-composition-bar" class="history-composition-bar" aria-label="Composición de reservas por perfil"></div>
+                <svg id="history-composition-leaders" class="history-composition-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div id="history-composition-labels" aria-hidden="true"></div>
+              </div>
+              <p id="history-composition-total"></p>
+            </div>
+          </div>
+        </section>
+        <section id="crm-note" class="crm-note" aria-label="Oportunidades de acción para CRM" hidden>
+          <article class="crm-action">
+            <h3>Atención focalizada</h3>
+            <p class="crm-profile">Cancelaciones previas, sin reservas previas no canceladas</p>
+            <div class="crm-metrics">
+              <p><strong data-stat="cancellationHistoryRate"></strong> <span>de no finalización</span></p>
+              <p><strong data-stat="cancellationHistoryShare"></strong> <span>del volumen total no finalizado</span></p>
+            </div>
+            <p>Investigar este patrón y valorar un seguimiento personalizado antes de la llegada:
+              confirmaciones, recordatorios y comunicación que facilite resolver dudas o gestionar cambios.</p>
+          </article>
+          <article class="crm-action">
+            <h3>Mejora a escala</h3>
+            <p class="crm-profile">Sin antecedentes registrados</p>
+            <div class="crm-metrics">
+              <p><strong data-stat="noHistoryRate"></strong> <span>de no finalización</span></p>
+              <p><strong data-stat="noHistoryShare"></strong> <span>del volumen total no finalizado</span></p>
+            </div>
+            <p>Investigar oportunidades de mejora en el proceso de reserva y en la información y
+              comunicación que recibe el conjunto de huéspedes.</p>
+          </article>
+        </section>
+      </div>
+      <p id="stage-caption" class="stage-caption"></p>
+    </aside>
+
+    <div class="story-narrative">
+      <section id="contexto" class="story-chapter" data-scene="0" aria-labelledby="context-title">
+        <header class="chapter-heading">
+          <p class="eyebrow">Contexto</p>
+          <h2 id="context-title">Qué entendemos por no finalización</h2>
+        </header>
+        <p>
+          El conjunto de datos contiene reservas de dos hoteles portugueses: uno urbano y otro vacacional,
+          entre julio de 2015 y agosto de 2017, extraído de sistema Property Management System (PMS). En esta muestra, el
+          <span data-stat="overallRate"></span> de las reservas se canceló o terminó en una
+          no presentación. La unidad de análisis es la reserva, no la persona.
+        </p>
+        <p>
+          Para CRM, esta tasa describe una pérdida de oportunidad que conviene analizar.
+          Una forma de hacerlo es desde la perspectiva del comportamiento previo de los perfiles, 
+          puesto que para CRM es de interés estudiar y mejorar el desarrollo de la relación con los clientes.
+        </p>
+        <details class="rate-method-details">
+          <summary>Cómo se calcula esta tasa</summary>
+          <p>
+            Se suman las reservas <code>Canceled</code> y <code>No-Show</code>, y se divide esa
+            suma entre el total de reservas (<code>Canceled</code>, <code>No-Show</code> y <code>Check-Out</code>) para obtener el porcentaje.
+          </p>
+        </details>
+      </section>
+
+      <section id="hallazgo" class="story-chapter" data-scene="1" aria-labelledby="discovery-title">
+        <header class="chapter-heading">
+          <p class="eyebrow">Hallazgo</p>
+          <h2 id="discovery-title">En el perfil con cancelaciones previas y sin reservas previas no canceladas, casi ninguna reserva termina en estancia</h2>
+        </header>
+        <p>
+          Se observan cuatro perfiles en base a los valores de los contadores
+          <code>previous_cancellations</code> y
+          <code>previous_bookings_not_canceled</code>:
+        </p>
+        <ul class="history-profile-definitions">
+          <li>
+            Sin antecedentes registrados:<br>
+            <code>previous_cancellations = 0</code> y
+            <code>previous_bookings_not_canceled = 0</code>.
+          </li>
+          <li>
+            Cancelaciones previas, sin reservas previas no canceladas:<br>
+            <code>previous_cancellations &gt; 0</code> y
+            <code>previous_bookings_not_canceled = 0</code>.
+          </li>
+          <li>
+            Reservas previas no canceladas, sin cancelaciones previas:<br>
+            <code>previous_cancellations = 0</code> y
+            <code>previous_bookings_not_canceled &gt; 0</code>.
+          </li>
+          <li>
+            Con cancelaciones y reservas previas no canceladas:<br>
+            <code>previous_cancellations &gt; 0</code> y
+            <code>previous_bookings_not_canceled &gt; 0</code>.
+          </li>
+        </ul>
+        <p>
+          En el conjunto completo, el perfil con cancelaciones previas y sin reservas previas no
+          canceladas contiene <span data-stat="cancellationHistoryCount"></span> y presenta la
+          mayor tasa de no finalización: <span data-stat="cancellationHistoryRate"></span>.
+          Existe una fuerte asociación. Sin embargo, el perfil sin antecedentes registrados aporta
+          el mayor volumen de reservas no finalizadas: <span data-stat="noHistoryShare"></span> del total.
+        </p>
+
+      </section>
+
+      <section id="conclusion" class="story-chapter" data-scene="2" aria-labelledby="implication-title">
+        <header class="chapter-heading">
+          <p class="eyebrow">Implicación para CRM</p>
+          <h2 id="implication-title">Conocer mejor al huésped para construir relaciones de mayor valor</h2>
+        </header>
+        <p>
+          El <em>Customer Capital</em> representa el valor que una organización construye a través
+          de sus relaciones con los clientes.
+        </p>
+        <p>
+          En hotelería, conocer los antecedentes y comprender la experiencia del huésped permite
+          identificar oportunidades para mejorar esa relación.
+        </p>
+        <p>
+          Nuestro análisis revela dos patrones diferentes: uno con una tasa de no finalización
+          excepcionalmente alta y otro que concentra la mayoría de los casos.
+        </p>
+        <p>
+          CRM puede utilizar este conocimiento para orientar una gestión más personalizada y proactiva.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <section class="method-note">
+    <div class="container method-content">
+      <h2>Limitaciones</h2>
+      <p>
+        El conjunto de datos se limita a una muestra de dos hoteles portugueses durante el periodo
+        <span data-stat="periodRange"></span>. Los resultados se limitan a este contexto.
+      </p>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-label">Fuentes</p>
+        <p>
+          Antonio, N., de Almeida, A. y Nunes, L. (2019),
+          <a href="https://www.sciencedirect.com/science/article/pii/S2352340918315191" target="_blank" rel="noreferrer">Hotel Booking Demand Datasets</a>.
+          Marco CRM: Ramos, Ashqar y Contreiras (2025),
+          <a href="https://www.researchgate.net/publication/386422230_Design_of_Dashboards_for_CRM_Associated_with_Health_and_Wellbeing_Tourism" target="_blank" rel="noreferrer">Design of Dashboards for CRM</a>.
+        </p>
+      </div>
+      <span class="footer-credit">Visualización hecha con D3.js</span>
+    </div>
+  </footer>
+</body>
+</html>
